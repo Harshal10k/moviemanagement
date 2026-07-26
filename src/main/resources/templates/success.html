@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmed</title>
+</head>
+<body>
+    <h1>Booking Confirmed</h1>
+    <p>Booking ID: <span th:text="${booking.bookingId}"></span></p>
+    <p>Customer Name: <span th:text="${booking.customerName}"></span></p>
+    <p>Movie: <span th:text="${movieName}"></span></p>
+    <p>Number of Tickets: <span th:text="${booking.noOfTickets}"></span></p>
+    <p>Total Amount: <span th:text="${totalAmount}"></span></p>
+
+    <a href="/bookedTickets">View All Bookings</a> |
+    <a href="/booking">Book Another</a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booked Tickets</title>
+</head>
+<body>
+    <h1>CineMax Multiplex</h1>
+    <a href="/movies">Movies</a> |
+    <a href="/booking">Book Ticket</a> |
+    <a href="/bookedTickets">Booked Tickets</a>
+
+    <h2>Booked Tickets</h2>
+    <table border="1">
+        <tr>
+            <th>Booking ID</th><th>Customer</th><th>Mobile</th>
+            <th>Movie</th><th>Theatre</th><th>Tickets</th><th>Total</th><th></th>
+        </tr>
+        <tr th:each="booking : ${bookingList}">
+            <td th:text="${booking.bookingId}"></td>
+            <td th:text="${booking.customerName}"></td>
+            <td th:text="${booking.mobileNumber}"></td>
+            <td th:text="${booking.movieName}"></td>
+            <td th:text="${booking.theatreName}"></td>
+            <td th:text="${booking.noOfTickets}"></td>
+            <td th:text="${booking.totalAmount}"></td>
+            <td>
+                <a th:href="@{/cancelBooking/{id}(id=${booking.bookingId})}">Cancel</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

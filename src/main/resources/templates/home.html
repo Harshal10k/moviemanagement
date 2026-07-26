@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies</title>
+</head>
+<body>
+    <h1>CineMax Multiplex</h1>
+    <a href="/movies">Movies</a> |
+    <a href="/booking">Book Ticket</a> |
+    <a href="/bookedTickets">Booked Tickets</a>
+
+    <h2>Available Movies</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Name</th><th>Theatre</th><th>Show Time</th><th>Price</th>
+        </tr>
+        <tr th:each="movie : ${movieList}">
+            <td th:text="${movie.movieId}"></td>
+            <td th:text="${movie.movieName}"></td>
+            <td th:text="${movie.theatreName}"></td>
+            <td th:text="${movie.showTime}"></td>
+            <td th:text="${movie.ticketPrice}"></td>
+        </tr>
+    </table>
+</body>
+</html>
